@@ -68,7 +68,11 @@ Finding cyclic pattern of 8 bytes: b'faaaaaaa' (hex: 0x6661616161616161)
 Found at offset 40
 ```
 This means we need 40 bytes to reach `saved rip`.
-Let's construct exploit script and run it and here is a result.
+Let's construct exploit script and run it. After run to exploit script the stack will looks like this.
+
+![stack](./images/stack.jpg)
+
+And here is the result.
 `python exploit.py`
 
 ![pwn!!!](./images/pwn.png)
