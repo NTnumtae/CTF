@@ -14,7 +14,7 @@ ret2win: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked
     Stripped:   No
 ``` 
 ## Exploit
-Let's see what the program do by running the program.
+Let's see what the program does by running it.
 ```
 └─$ ./ret2win      
 ret2win by ROP Emporium
@@ -27,14 +27,14 @@ You there, may I have your input please? And don't worry about null bytes, we're
 > 
 ```
 
-It print the strings and wait for the ouput.
+It printed the strings and waited for the ouput.
 
 Next, reverse the program with `ghidra`.
 - `main` function.
 
 ![main function](./images/main.png)
 
-- `pwnme` function. We can noticed something from this function. There is a `local_28[32]` buffer but the program do input 0x38 bytes(56 bytes) into that buffer. There is `No canary found` so it means buffer overflow can be performed.
+- `pwnme` function. We can noticed something from this function. There is a `local_28[32]` buffer but the program do input 0x38 bytes(56 bytes) into that buffer. There is `No canary found` so it means buffer overflow can be performed without needing to leak canary.
 
 ![pwnme function](./images/pwnme.png)
 
@@ -73,4 +73,4 @@ Let's construct exploit script and run it and here is a result.
 
 ![pwn!!!](./images/pwn.png)
 
-Note: I put `ret` before calling `ret2win` because there is a `segfault` when system was called when stack not aligned. This is about 0x86_64 stack alignment(movabs) issue.
+Note: I put `ret` before `ret2win` because `segfault` occur when system was called when stack not aligned. This is about 0x86_64 stack alignment(movabs) issue.
